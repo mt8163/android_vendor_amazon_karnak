@@ -174,6 +174,7 @@ PRODUCT_PACKAGES += \
     fireos.hardware.localtime@1.0 \
     amzn_dha.mt8163 \
     amzn_drmprov.mt8163 \
+    android.hardware.camera.provider@2.4-impl-mediatek \
     audio.btle.default \
     audio.primary.mt8163 \
     audio.voice_dsp.default \
@@ -320,6 +321,7 @@ PRODUCT_PACKAGES += \
     libplayready \
     libpowerhal \
     libpowerhalwrap_vendor \
+    libsensorndkbridge_vendor \
     libspeech_enh_lib \
     libstagefright_soft_ac4dec \
     libstagefright_soft_ddpdec \

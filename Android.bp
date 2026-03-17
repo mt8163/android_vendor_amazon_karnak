@@ -505,6 +505,48 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "android.hardware.camera.provider@2.4-impl-mediatek",
+    owner: "amazon",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/hw/android.hardware.camera.provider@2.4-impl-mediatek.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libhidlbase",
+                "libhidltransport",
+                "android.hardware.camera.common@1.0",
+                "android.hardware.camera.provider@2.4",
+                "android.hardware.camera.device@1.0",
+                "android.hardware.camera.device@3.2",
+                "libmtkcam_metadata",
+                "libmtkcam_stdutils",
+                "libmtkcam_debugutils",
+                "libladder",
+                "libcam.metadataprovider",
+                "libcam.halsensor",
+                "libcam.hal3a.v3",
+                "libcam.utils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "audio.btle.default",
     owner: "amazon",
     strip: {
@@ -2457,7 +2499,7 @@ cc_prebuilt_library_shared {
                 "libcam.metadataprovider",
                 "android.frameworks.sensorservice@1.0",
                 "android.hardware.sensors@1.0",
-                "libsensorndkbridge",
+                "libsensorndkbridge_vendor",
                 "libhidlbase",
                 "libhidltransport",
                 "libcam.iopipe_FrmB",
@@ -3404,7 +3446,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_metadata",
                 "android.frameworks.sensorservice@1.0",
                 "android.hardware.sensors@1.0",
-                "libsensorndkbridge",
+                "libsensorndkbridge_vendor",
                 "libhidlbase",
                 "libhidltransport",
                 "libJpgEncPipe",
@@ -5022,6 +5064,36 @@ cc_prebuilt_library_shared {
                 "android.hardware.power@1.1",
                 "android.hardware.power@1.2",
                 "vendor.mediatek.hardware.power@2.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libsensorndkbridge_vendor",
+    owner: "amazon",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libsensorndkbridge_vendor.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libhidlbase",
+                "libhidltransport",
+                "libutils",
+                "android.frameworks.sensorservice@1.0",
+                "android.hardware.sensors@1.0",
                 "libc++",
                 "libc",
                 "libm",
