@@ -4,7 +4,4 @@ service camerahalserver /vendor/bin/hw/camerahalserver
     group audio camera input drmrpc sdcard_rw system media graphics
     ioprio rt 4
     capabilities SYS_NICE
-    disabled
-
-on property:vendor.service.nvram_init=Ready
-    start camerahalserver
+    writepid /dev/cpuset/camera-daemon/tasks /dev/stune/top-app/tasks

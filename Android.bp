@@ -719,7 +719,7 @@ cc_prebuilt_library_shared {
                 "android.hardware.audio@4.0",
                 "fireos.hardware.audio@4.0",
                 "android.hardware.audio.common@4.0",
-                "android.hardware.audio.common@4.0-util_v28",
+                "android.hardware.audio.common@4.0-util-v28",
                 "android.hardware.audio.common-util",
                 "libc++",
                 "libc",
@@ -1930,6 +1930,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libbessound_hd_mtk_vendor.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -1985,6 +1986,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libblisrc_vendor.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -3307,6 +3309,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libcvsd_mtk.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -4166,6 +4169,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libmsbc_mtk.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -4670,6 +4674,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libmtklimiter_vendor.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -4773,6 +4778,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libmtkshifter_vendor.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -4827,6 +4833,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libnvram.so",
             ],
             shared_libs: [
+                "libbase_shim",
                 "libshim_nvram",
                 "libcutils",
                 "libcustom_nvram",
@@ -5266,6 +5273,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libsysenv.so",
             ],
             shared_libs: [
+                "libbase_shim",
                 "liblog",
                 "libbase",
                 "libc++",
