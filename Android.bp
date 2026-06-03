@@ -5,7 +5,6 @@
 soong_namespace {
     imports: [
         "device/amazon/karnak",
-        "hardware/amazon",
         "vendor/amazon/karnak",
         "vendor/amazon/mt8163",
     ],
@@ -505,6 +504,48 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "android.hardware.camera.provider@2.4-impl-mediatek",
+    owner: "amazon",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/hw/android.hardware.camera.provider@2.4-impl-mediatek.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libhidlbase",
+                "libhidltransport",
+                "android.hardware.camera.common@1.0",
+                "android.hardware.camera.provider@2.4",
+                "android.hardware.camera.device@1.0",
+                "android.hardware.camera.device@3.2",
+                "libmtkcam_metadata",
+                "libmtkcam_stdutils",
+                "libmtkcam_debugutils",
+                "libladder",
+                "libcam.metadataprovider",
+                "libcam.halsensor",
+                "libcam.hal3a.v3",
+                "libcam.utils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "audio.btle.default",
     owner: "amazon",
     strip: {
@@ -677,7 +718,7 @@ cc_prebuilt_library_shared {
                 "android.hardware.audio@4.0",
                 "fireos.hardware.audio@4.0",
                 "android.hardware.audio.common@4.0",
-                "android.hardware.audio.common@4.0-util_v28",
+                "android.hardware.audio.common@4.0-util-v28",
                 "android.hardware.audio.common-util",
                 "libc++",
                 "libc",
@@ -1300,35 +1341,6 @@ cc_prebuilt_library_shared {
     soc_specific: true,
 }
 
-cc_prebuilt_library_shared {
-    name: "libMtkOmxCore",
-    owner: "amazon",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libMtkOmxCore.so",
-            ],
-            shared_libs: [
-                "libbinder",
-                "libutils",
-                "libcutils",
-                "libui",
-                "libion",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    prefer: true,
-    soc_specific: true,
-}
 
 cc_prebuilt_library_shared {
     name: "libMtkOmxVdecEx",
@@ -1888,6 +1900,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libbessound_hd_mtk_vendor.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -1943,6 +1956,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libblisrc_vendor.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -2457,7 +2471,7 @@ cc_prebuilt_library_shared {
                 "libcam.metadataprovider",
                 "android.frameworks.sensorservice@1.0",
                 "android.hardware.sensors@1.0",
-                "libsensorndkbridge",
+                "libsensorndkbridge_vendor",
                 "libhidlbase",
                 "libhidltransport",
                 "libcam.iopipe_FrmB",
@@ -3265,6 +3279,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libcvsd_mtk.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -3404,7 +3419,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_metadata",
                 "android.frameworks.sensorservice@1.0",
                 "android.hardware.sensors@1.0",
-                "libsensorndkbridge",
+                "libsensorndkbridge_vendor",
                 "libhidlbase",
                 "libhidltransport",
                 "libJpgEncPipe",
@@ -4124,6 +4139,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libmsbc_mtk.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -4628,6 +4644,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libmtklimiter_vendor.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -4731,6 +4748,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libmtkshifter_vendor.so",
             ],
             shared_libs: [
+                "liblog",
                 "libcutils",
                 "libmtk_drvb",
                 "libutils",
@@ -4785,6 +4803,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libnvram.so",
             ],
             shared_libs: [
+                "libbase_shim",
                 "libshim_nvram",
                 "libcutils",
                 "libcustom_nvram",
@@ -5035,6 +5054,36 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libsensorndkbridge_vendor",
+    owner: "amazon",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libsensorndkbridge_vendor.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libhidlbase",
+                "libhidltransport",
+                "libutils",
+                "android.frameworks.sensorservice@1.0",
+                "android.hardware.sensors@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libspeech_enh_lib",
     owner: "amazon",
     strip: {
@@ -5153,34 +5202,6 @@ cc_prebuilt_library_shared {
     soc_specific: true,
 }
 
-cc_prebuilt_library_shared {
-    name: "libstagefrighthw",
-    owner: "amazon",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libstagefrighthw.so",
-            ],
-            shared_libs: [
-                "libbinder",
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libui",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    prefer: true,
-    soc_specific: true,
-}
 
 cc_prebuilt_library_shared {
     name: "libsysenv",
@@ -5194,6 +5215,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libsysenv.so",
             ],
             shared_libs: [
+                "libbase_shim",
                 "liblog",
                 "libbase",
                 "libc++",
